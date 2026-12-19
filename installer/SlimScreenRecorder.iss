@@ -4,7 +4,9 @@
 ;        and after FFmpeg, the NVDA client DLL and the Licenses folder are in publish\.
 
 #define MyAppName "Slim Screen Recorder"
-#define MyAppVersion "1.0.0"
+#ifndef MyAppVersion
+#define MyAppVersion "1.0.1"
+#endif
 #define MyAppPublisher "Clubgeek"
 #define MyAppURL "https://github.com/GeorgyAliabyev/SlimScreenRecorder"
 #define MyAppExeName "SlimScreenRecorder.exe"
@@ -18,7 +20,7 @@ AppPublisher={#MyAppPublisher}
 AppPublisherURL=https://t.me/clubgeekru
 AppSupportURL={#MyAppURL}/issues
 AppUpdatesURL={#MyAppURL}/releases
-VersionInfoVersion=1.0.0.0
+VersionInfoVersion={#MyAppVersion}.0
 VersionInfoCompany={#MyAppPublisher}
 VersionInfoProductName={#MyAppName}
 VersionInfoDescription={#MyAppName} Setup

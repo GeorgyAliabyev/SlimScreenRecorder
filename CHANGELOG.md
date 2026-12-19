@@ -2,6 +2,15 @@
 
 All notable changes to Slim Screen Recorder are documented in this file.
 
+## 1.0.1
+
+- Fix: when the program folder is read-only (installed into Program Files),
+  `settings.json` is now stored in `%LOCALAPPDATA%\SlimScreenRecorder\` instead
+  of failing to save and blocking recording and Settings. Portable copies keep
+  `settings.json` next to the executable.
+- CI: version is now read from the project file, so a release needs only a
+  version bump and a `v*` tag.
+
 ## 1.0.0
 
 - First public release. Application source is licensed under the MIT License

@@ -29,6 +29,15 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
+      - name: Resolve version
+        id: ver
+        shell: pwsh
+        run: |
+          $xml = [xml](Get-Content src/SlimScreenRecorder.csproj)
+          $v = ($xml.Project.PropertyGroup | Where-Object { $_.Version } | Select-Object -First 1).Version
+          if (-not $v) { throw 'Version not found in csproj' }
+          "version=$v" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
       - name: Publish self-contained win-x64
         run: dotnet publish src/SlimScreenRecorder.csproj -c Release -r win-x64 --self-contained true -o publish
 
@@ -79,10 +88,12 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
+          $ErrorActionPreference = 'Stop'
+          $name = "SlimScreenRecorder-${{ steps.ver.outputs.version }}-portable-win-x64"
           New-Item -ItemType Directory -Force dist | Out-Null
-          $stage = 'dist\SlimScreenRecorder-1.0.0-portable-win-x64'
+          $stage = "dist\$name"
           Copy-Item publish $stage -Recurse
-          tar.exe -a -c -f 'dist\SlimScreenRecorder-1.0.0-portable-win-x64.zip' -C dist 'SlimScreenRecorder-1.0.0-portable-win-x64'
+          tar.exe -a -c -f "dist\$name.zip" -C dist $name
           if ($LASTEXITCODE -ne 0) { throw "tar failed: $LASTEXITCODE" }
           Remove-Item $stage -Recurse -Force
 
@@ -93,7 +104,7 @@ jobs:
           choco install innosetup -y --no-progress
           $iscc = Get-ChildItem 'C:\Program Files (x86)\Inno Setup*\ISCC.exe', 'C:\Program Files\Inno Setup*\ISCC.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
           if (-not $iscc) { throw 'ISCC.exe not found' }
-          & $iscc.FullName installer\SlimScreenRecorder.iss
+          & $iscc.FullName "/DMyAppVersion=${{ steps.ver.outputs.version }}" installer\SlimScreenRecorder.iss
           if ($LASTEXITCODE -ne 0) { throw "ISCC failed: $LASTEXITCODE" }
 
       - name: Download FFmpeg 9.1 corresponding source (GPL)
@@ -108,13 +119,13 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: portable-win-x64
-          path: dist/SlimScreenRecorder-1.0.0-portable-win-x64.zip
+          path: dist/SlimScreenRecorder-${{ steps.ver.outputs.version }}-portable-win-x64.zip
 
       - name: Upload installer
         uses: actions/upload-artifact@v4
         with:
           name: setup-exe
-          path: dist/SlimScreenRecorder-1.0.0-setup.exe
+          path: dist/SlimScreenRecorder-${{ steps.ver.outputs.version }}-setup.exe
 
       - name: Upload FFmpeg source (GPL)
         uses: actions/upload-artifact@v4
