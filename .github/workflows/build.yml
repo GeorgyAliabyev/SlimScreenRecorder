@@ -82,8 +82,8 @@ jobs:
           New-Item -ItemType Directory -Force dist | Out-Null
           $stage = 'dist\SlimScreenRecorder-1.0.0-portable-win-x64'
           Copy-Item publish $stage -Recurse
-          & 'C:\Program Files\7-Zip\7z.exe' a -tzip -mx=5 'SlimScreenRecorder-1.0.0-portable-win-x64.zip' 'SlimScreenRecorder-1.0.0-portable-win-x64' | Out-Null
-          Move-Item 'SlimScreenRecorder-1.0.0-portable-win-x64.zip' dist\
+          tar.exe -a -c -f 'dist\SlimScreenRecorder-1.0.0-portable-win-x64.zip' -C dist 'SlimScreenRecorder-1.0.0-portable-win-x64'
+          if ($LASTEXITCODE -ne 0) { throw "tar failed: $LASTEXITCODE" }
           Remove-Item $stage -Recurse -Force
 
       - name: Build installer (Inno Setup)
