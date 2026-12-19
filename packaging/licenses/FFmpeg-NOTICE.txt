@@ -1,0 +1,21 @@
+FFmpeg 9.1 (essentials build) — GPL v3 notice
+
+Bundled executables in this package:
+  ffmpeg.exe   SHA-256 ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07
+  ffprobe.exe  SHA-256 df0199f606faa88e9ad192732a7c3987acfb647663534c297772e17730611a08
+
+Origin: https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-9.1-essentials_build.zip
+Archive SHA-256: b9bbbb3acece000cbeec994f856649354e52c773807841e78908374b24d658fd
+
+License: GNU General Public License version 3 — see FFmpeg-GPLv3.txt.
+Build configuration: see FFmpeg-README.txt (from the same build archive).
+
+Corresponding source code for these exact binaries:
+  https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz
+  SHA-256: 1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
+  Upstream commit: https://github.com/FFmpeg/FFmpeg/commit/74e4393595
+The same source archive is published alongside this release as
+ffmpeg-9.1.tar.xz.
+
+FFmpeg is a separate executable invoked by Slim Screen Recorder.
+Slim Screen Recorder itself is licensed under the MIT License.

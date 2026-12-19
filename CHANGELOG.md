@@ -10,8 +10,18 @@ All notable changes to Slim Screen Recorder are documented in this file.
 - Documentation rewritten in English; the UI keeps all four languages
   (English, Русский, Қазақша, Українська).
 - The About tab now reads the version from the build itself.
-- No functional changes compared with 0.1.5 Alpha: capture, mixing, pause
-  segments and muxing are the same code that was tested on Windows.
+- New **Slim Update Center** («Центр обновлений Slim») button: checks the
+  latest GitHub release, compares versions, speaks and shows the release
+  notes, and offers to download the new installer or open the release page.
+- Project metadata: Company/Publisher set to Clubgeek; MIT copyright
+  «Georgy Alyabyev (Clubgeek)».
+- Release packages built automatically by GitHub Actions: portable ZIP with
+  self-contained .NET runtime, FFmpeg 9.1 essentials (`ffmpeg.exe`,
+  `ffprobe.exe`), NVDA Controller Client 2026.3.2 and the `Licenses` folder,
+  plus an Inno Setup installer. FFmpeg corresponding source
+  (`ffmpeg-9.1.tar.xz`) is published with the release.
+- Capture, mixing, pause segments and muxing are the same code that was
+  tested on Windows in 0.1.5 Alpha.
 
 ## 0.1.5 Alpha
 

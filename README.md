@@ -3,13 +3,32 @@
 A small, accessible screen and window recorder for Windows, made first of all
 for screen reader users and keyboard-only workflows.
 
-No accounts, no telemetry, no internet connection, no editor, no streaming
-suite — just pressing a hotkey and getting a video file.
+No accounts, no telemetry, no editor, no streaming suite — just pressing a
+hotkey and getting a video file. The program never connects to the network on
+its own; only the update check you start explicitly in Slim Update Center does.
 
 - **Version:** 1.0.0
 - **Platform:** Windows 10/11 x64
 - **Stack:** C# / .NET 10, Windows Forms, NAudio 2.2.1, FFmpeg as a separate process
 - **License:** MIT (see [LICENSE](LICENSE))
+
+## Download
+
+Ready-to-run builds are attached to the
+[latest release](https://github.com/GeorgyAliabyev/SlimScreenRecorder/releases/latest):
+
+- **`SlimScreenRecorder-1.0.0-portable-win-x64.zip`** — portable package with
+  everything included: self-contained .NET runtime, `ffmpeg.exe`, `ffprobe.exe`,
+  `nvdaControllerClient.dll`, licenses and docs. Extract it anywhere and run
+  `SlimScreenRecorder.exe`.
+- **`SlimScreenRecorder-1.0.0-setup.exe`** — installer for the same package
+  (Start menu shortcut, optional desktop shortcut, uninstaller).
+- **`ffmpeg-9.1.tar.xz`** — corresponding source code of the bundled FFmpeg
+  build (required by the GPL, see
+  [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
+
+The executables are not code-signed, so Windows SmartScreen may warn on first
+launch.
 
 ## Features
 
@@ -22,6 +41,7 @@ suite — just pressing a hotkey and getting a video file.
 - Audio: AAC 48 kHz, mono or stereo (automatic mono fallback when the active microphone is mono), 96–320 kbps, one mixed track.
 - Pause and resume implemented with MKV segments that are joined at the end.
 - Portable: settings are stored in `settings.json` next to the executable; recordings go to Videos\Slim Screen Recorder by default.
+- **Slim Update Center** («Центр обновлений Slim») — a button in the main window that checks the latest GitHub release, shows its version and notes, and downloads the new installer (or opens the release page when no installer asset is published).
 
 ## Default hotkeys
 
@@ -43,12 +63,14 @@ also exposes an accessible-name change event.
 
 1. **Windows 10/11 x64.**
 2. **FFmpeg and FFprobe** — separate executables placed next to
-   `SlimScreenRecorder.exe`. They are not bundled. Any Windows x64 build that
-   includes `gdigrab`, `libx264`, `aac` works; the program was prepared with
-   FFmpeg from https://www.gyan.dev/ffmpeg/builds/ (verify the license of the
-   exact build if you redistribute it — see
-   [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)). `ffprobe.exe` is needed
-   only to resume a recording made at the original screen size.
+   `SlimScreenRecorder.exe`. They are included in the portable package and the
+   installer (FFmpeg 9.1 essentials, GPL v3); when building from source,
+   provide them yourself. Any Windows x64 build that includes `gdigrab`,
+   `libx264`, `aac` works; the program was prepared with FFmpeg from
+   https://www.gyan.dev/ffmpeg/builds/ (if you redistribute a build, follow
+   its license — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
+   `ffprobe.exe` is needed only to resume a recording made at the original
+   screen size.
 3. **NVDA Controller Client (optional)** — `nvdaControllerClient.dll` from the
    NVDA release package (NVDA 2024.1 or newer, x64) next to the executable.
    Without it, spoken feedback uses the installed Windows SAPI voices; you can
@@ -102,12 +124,31 @@ dotnet publish src/SlimScreenRecorder.csproj -c Release -r win-x64 --self-contai
 
 The ready-to-run portable folder is `publish`. Add `ffmpeg.exe` and
 `ffprobe.exe` beside `SlimScreenRecorder.exe` (and optionally
-`nvdaControllerClient.dll`). No installer is needed.
+`nvdaControllerClient.dll` and a `Licenses` folder).
+
+To produce the release packages locally, after the publish step above copy
+`ffmpeg.exe`, `ffprobe.exe`, `nvdaControllerClient.dll` and the `Licenses`
+folder into `publish\`, then:
+
+```powershell
+# Portable ZIP
+7z a -tzip SlimScreenRecorder-1.0.0-portable-win-x64.zip publish
+
+# Installer (Inno Setup 6)
+ISCC.exe installer\SlimScreenRecorder.iss
+```
+
+The GitHub Actions workflow `.github/workflows/build.yml` does all of this on
+every `v*` tag (and on manual dispatch): it downloads the pinned FFmpeg 9.1
+essentials build, NVDA Controller Client 2026.3.2 and the .NET runtime license
+files, verifies their SHA-256 hashes, builds the portable ZIP and the setup
+executable, and uploads them as artifacts.
 
 ## Known limitations
 
-- FFmpeg is a hard requirement and is not bundled; without `ffmpeg.exe` the
-  program reports an error instead of recording.
+- FFmpeg is a hard requirement; it is included in the released packages, but a
+  source build needs `ffmpeg.exe` placed manually — otherwise the program
+  reports an error instead of recording.
 - Window capture uses gdigrab: a window covered by another window or minimized
   may not be captured as expected. If a recorded window is closed, the program
   pauses or stops depending on the Settings choice.
@@ -127,4 +168,5 @@ Third-party components retain their own licenses; see
 
 ## Author
 
-Developed by Clubgeek. Changes are described in [CHANGELOG.md](CHANGELOG.md).
+Developed by Clubgeek — [@clubgeekru](https://t.me/clubgeekru). Changes are
+described in [CHANGELOG.md](CHANGELOG.md).

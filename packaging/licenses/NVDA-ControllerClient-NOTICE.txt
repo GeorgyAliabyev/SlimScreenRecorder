@@ -1,0 +1,19 @@
+NVDA Controller Client 2026.3.2 (x64) — LGPL 2.1 notice
+
+Bundled file:
+  nvdaControllerClient.dll
+  SHA-256 41160c1a1b2cf753d9fa51075eef9da0ca48415d59b1d0015affe5fcea42285c
+
+Origin: https://download.nvaccess.org/releases/stable/nvda_2026.3.2_controllerClient.zip
+Archive SHA-256: 6ce5e351429a0c992ccfaf3526fee32f2ef13dfa53c5a7189fda11c1f82c957b
+
+License: GNU Lesser General Public License version 2.1 — see
+NVDA-ControllerClient-LGPL-2.1.txt.
+
+Corresponding source code:
+  https://github.com/nvaccess/nvda/tree/release-2026.3.2/extras/controllerClient
+
+The DLL is loaded dynamically at runtime and can be replaced with a compatible
+build (a newer or rebuilt nvdaControllerClient.dll placed next to
+SlimScreenRecorder.exe). Without the DLL, Slim Screen Recorder falls back to
+the Windows SAPI speech synthesizer.

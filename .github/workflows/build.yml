@@ -3,6 +3,7 @@ name: Build
 on:
   push:
     branches: [ main ]
+    tags: [ 'v*' ]
   pull_request:
   workflow_dispatch:
 
@@ -18,3 +19,105 @@ jobs:
         run: dotnet restore src/SlimScreenRecorder.csproj
       - name: Build
         run: dotnet build src/SlimScreenRecorder.csproj -c Release --no-restore
+
+  release:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Publish self-contained win-x64
+        run: dotnet publish src/SlimScreenRecorder.csproj -c Release -r win-x64 --self-contained true -o publish
+
+      - name: Add FFmpeg 9.1 essentials (pinned)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Invoke-WebRequest -Uri 'https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-9.1-essentials_build.zip' -OutFile ffmpeg.zip
+          $hash = (Get-FileHash ffmpeg.zip -Algorithm SHA256).Hash.ToLower()
+          if ($hash -ne 'b9bbbb3acece000cbeec994f856649354e52c773807841e78908374b24d658fd') { throw "FFmpeg archive SHA-256 mismatch: $hash" }
+          Expand-Archive ffmpeg.zip -DestinationPath ffmpeg-pkg
+          $root = 'ffmpeg-pkg\ffmpeg-9.1-essentials_build'
+          Copy-Item "$root\bin\ffmpeg.exe" publish\
+          Copy-Item "$root\bin\ffprobe.exe" publish\
+          $exeHash = (Get-FileHash publish\ffmpeg.exe -Algorithm SHA256).Hash.ToLower()
+          if ($exeHash -ne 'ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07') { throw "ffmpeg.exe SHA-256 mismatch: $exeHash" }
+          $probeHash = (Get-FileHash publish\ffprobe.exe -Algorithm SHA256).Hash.ToLower()
+          if ($probeHash -ne 'df0199f606faa88e9ad192732a7c3987acfb647663534c297772e17730611a08') { throw "ffprobe.exe SHA-256 mismatch: $probeHash" }
+
+      - name: Add NVDA Controller Client 2026.3.2 (pinned)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Invoke-WebRequest -Uri 'https://download.nvaccess.org/releases/stable/nvda_2026.3.2_controllerClient.zip' -OutFile nvda-client.zip
+          $hash = (Get-FileHash nvda-client.zip -Algorithm SHA256).Hash.ToLower()
+          if ($hash -ne '6ce5e351429a0c992ccfaf3526fee32f2ef13dfa53c5a7189fda11c1f82c957b') { throw "NVDA client archive SHA-256 mismatch: $hash" }
+          Expand-Archive nvda-client.zip -DestinationPath nvda-pkg
+          Copy-Item nvda-pkg\x64\nvdaControllerClient.dll publish\
+          $dllHash = (Get-FileHash publish\nvdaControllerClient.dll -Algorithm SHA256).Hash.ToLower()
+          if ($dllHash -ne '41160c1a1b2cf753d9fa51075eef9da0ca48415d59b1d0015affe5fcea42285c') { throw "nvdaControllerClient.dll SHA-256 mismatch: $dllHash" }
+
+      - name: Assemble licenses and docs
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force publish\Licenses | Out-Null
+          Copy-Item packaging\licenses\*.txt publish\Licenses\
+          Copy-Item LICENSE publish\Licenses\SlimScreenRecorder-MIT.txt
+          Copy-Item ffmpeg-pkg\ffmpeg-9.1-essentials_build\LICENSE publish\Licenses\FFmpeg-GPLv3.txt
+          Copy-Item ffmpeg-pkg\ffmpeg-9.1-essentials_build\README.txt publish\Licenses\FFmpeg-README.txt
+          Copy-Item nvda-pkg\license.txt publish\Licenses\NVDA-ControllerClient-LGPL-2.1.txt
+          Copy-Item nvda-pkg\readme.md publish\Licenses\NVDA-ControllerClient-README.md
+          Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/dotnet/runtime/v10.0.0/LICENSE.TXT' -OutFile publish\Licenses\dotnet-LICENSE.txt
+          Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/dotnet/runtime/v10.0.0/THIRD-PARTY-NOTICES.TXT' -OutFile publish\Licenses\dotnet-THIRD-PARTY-NOTICES.txt
+          Copy-Item README.md,CHANGELOG.md,LICENSE,THIRD_PARTY_NOTICES.md publish\
+
+      - name: Create portable ZIP
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force dist | Out-Null
+          $stage = 'dist\SlimScreenRecorder-1.0.0-portable-win-x64'
+          Copy-Item publish $stage -Recurse
+          & 'C:\Program Files\7-Zip\7z.exe' a -tzip -mx=5 'SlimScreenRecorder-1.0.0-portable-win-x64.zip' 'SlimScreenRecorder-1.0.0-portable-win-x64' | Out-Null
+          Move-Item 'SlimScreenRecorder-1.0.0-portable-win-x64.zip' dist\
+          Remove-Item $stage -Recurse -Force
+
+      - name: Build installer (Inno Setup)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          choco install innosetup -y --no-progress
+          $iscc = Get-ChildItem 'C:\Program Files (x86)\Inno Setup*\ISCC.exe', 'C:\Program Files\Inno Setup*\ISCC.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $iscc) { throw 'ISCC.exe not found' }
+          & $iscc.FullName installer\SlimScreenRecorder.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed: $LASTEXITCODE" }
+
+      - name: Download FFmpeg 9.1 corresponding source (GPL)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Invoke-WebRequest -Uri 'https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz' -OutFile ffmpeg-9.1.tar.xz
+          $hash = (Get-FileHash ffmpeg-9.1.tar.xz -Algorithm SHA256).Hash.ToLower()
+          if ($hash -ne '1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433') { throw "FFmpeg source SHA-256 mismatch: $hash" }
+
+      - name: Upload portable ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: portable-win-x64
+          path: dist/SlimScreenRecorder-1.0.0-portable-win-x64.zip
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: setup-exe
+          path: dist/SlimScreenRecorder-1.0.0-setup.exe
+
+      - name: Upload FFmpeg source (GPL)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ffmpeg-source
+          path: ffmpeg-9.1.tar.xz
