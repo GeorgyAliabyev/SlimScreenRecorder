@@ -17,6 +17,7 @@ All notable changes to Slim Screen Recorder are documented in this file.
   the ZIP, waits for the program to exit, replaces files and restarts itself.
   The browser is no longer opened automatically.
 - Settings: About tab has a «Go to our Telegram» button (channel @clubgeekru); new «Contact us» tab with a «Write to us» button that opens a direct chat with the channel. 
+- Update Center shows the release notes in the program language (English, Русский, Қазақша, Українська), falling back to English when a translation is not available.
 - Refactoring: source split into several files (Program, Config, MainForm,
   Recorder, UpdateForm, Speech, VideoSizes); audio-device errors localized;
   closing the window while processing is announced instead of silently ignored;

@@ -45,7 +45,8 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          Invoke-WebRequest -Uri 'https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-9.1-essentials_build.zip' -OutFile ffmpeg.zip
+          function Get-FileRetry($uri, $out) { for ($i = 1; $i -le 6; $i++) { try { Invoke-WebRequest -Uri $uri -OutFile $out -TimeoutSec 180; return } catch { if ($i -eq 6) { throw }; Write-Host "Download failed (attempt $i): $($_.Exception.Message); retrying..."; Start-Sleep -Seconds (15 * $i) } } }
+          Get-FileRetry 'https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-9.1-essentials_build.zip' 'ffmpeg.zip'
           $hash = (Get-FileHash ffmpeg.zip -Algorithm SHA256).Hash.ToLower()
           if ($hash -ne 'b9bbbb3acece000cbeec994f856649354e52c773807841e78908374b24d658fd') { throw "FFmpeg archive SHA-256 mismatch: $hash" }
           Expand-Archive ffmpeg.zip -DestinationPath ffmpeg-pkg
@@ -61,7 +62,8 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          Invoke-WebRequest -Uri 'https://download.nvaccess.org/releases/stable/nvda_2026.3.2_controllerClient.zip' -OutFile nvda-client.zip
+          function Get-FileRetry($uri, $out) { for ($i = 1; $i -le 6; $i++) { try { Invoke-WebRequest -Uri $uri -OutFile $out -TimeoutSec 180; return } catch { if ($i -eq 6) { throw }; Write-Host "Download failed (attempt $i): $($_.Exception.Message); retrying..."; Start-Sleep -Seconds (15 * $i) } } }
+          Get-FileRetry 'https://download.nvaccess.org/releases/stable/nvda_2026.3.2_controllerClient.zip' 'nvda-client.zip'
           $hash = (Get-FileHash nvda-client.zip -Algorithm SHA256).Hash.ToLower()
           if ($hash -ne '6ce5e351429a0c992ccfaf3526fee32f2ef13dfa53c5a7189fda11c1f82c957b') { throw "NVDA client archive SHA-256 mismatch: $hash" }
           Expand-Archive nvda-client.zip -DestinationPath nvda-pkg
@@ -82,7 +84,7 @@ jobs:
           Copy-Item nvda-pkg\readme.md publish\Licenses\NVDA-ControllerClient-README.md
           Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/dotnet/runtime/v10.0.0/LICENSE.TXT' -OutFile publish\Licenses\dotnet-LICENSE.txt
           Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/dotnet/runtime/v10.0.0/THIRD-PARTY-NOTICES.TXT' -OutFile publish\Licenses\dotnet-THIRD-PARTY-NOTICES.txt
-          Copy-Item README.md,CHANGELOG.md,LICENSE,THIRD_PARTY_NOTICES.md publish\
+          Copy-Item README.md,CHANGELOG.md,CHANGELOG.ru.md,CHANGELOG.kk.md,CHANGELOG.uk.md,LICENSE,THIRD_PARTY_NOTICES.md publish\
 
       - name: Create portable ZIP
         shell: pwsh
@@ -111,7 +113,8 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          Invoke-WebRequest -Uri 'https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz' -OutFile ffmpeg-9.1.tar.xz
+          function Get-FileRetry($uri, $out) { for ($i = 1; $i -le 6; $i++) { try { Invoke-WebRequest -Uri $uri -OutFile $out -TimeoutSec 180; return } catch { if ($i -eq 6) { throw }; Write-Host "Download failed (attempt $i): $($_.Exception.Message); retrying..."; Start-Sleep -Seconds (15 * $i) } } }
+          Get-FileRetry 'https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz' 'ffmpeg-9.1.tar.xz'
           $hash = (Get-FileHash ffmpeg-9.1.tar.xz -Algorithm SHA256).Hash.ToLower()
           if ($hash -ne '1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433') { throw "FFmpeg source SHA-256 mismatch: $hash" }
 
