@@ -7,7 +7,7 @@ No accounts, no telemetry, no editor, no streaming suite — just pressing a
 hotkey and getting a video file. The program never connects to the network on
 its own; only the update check you start explicitly in Slim Update Center does.
 
-- **Version:** 1.0.1
+- **Version:** 1.1.0
 - **Platform:** Windows 10/11 x64
 - **Stack:** C# / .NET 10, Windows Forms, NAudio 2.2.1, FFmpeg as a separate process
 - **License:** MIT (see [LICENSE](LICENSE))
@@ -17,11 +17,11 @@ its own; only the update check you start explicitly in Slim Update Center does.
 Ready-to-run builds are attached to the
 [latest release](https://github.com/GeorgyAliabyev/SlimScreenRecorder/releases/latest):
 
-- **`SlimScreenRecorder-1.0.1-portable-win-x64.zip`** — portable package with
+- **`SlimScreenRecorder-1.1.0-portable-win-x64.zip`** — portable package with
   everything included: self-contained .NET runtime, `ffmpeg.exe`, `ffprobe.exe`,
   `nvdaControllerClient.dll`, licenses and docs. Extract it anywhere and run
   `SlimScreenRecorder.exe`.
-- **`SlimScreenRecorder-1.0.1-setup.exe`** — installer for the same package
+- **`SlimScreenRecorder-1.1.0-setup.exe`** — installer for the same package
   (Start menu shortcut, optional desktop shortcut, uninstaller).
 - **`ffmpeg-9.1.tar.xz`** — corresponding source code of the bundled FFmpeg
   build (required by the GPL, see
@@ -33,15 +33,17 @@ launch.
 ## Features
 
 - Record the entire screen or a single window.
+- Only one copy runs at a time: launching the shortcut again brings the existing window to the front.
 - Audio: system + microphone, system only, microphone only, or no audio.
 - Global hotkeys `Ctrl+Alt+F5`–`Ctrl+Alt+F10`; F-keys are assignable or can be disabled.
 - Spoken feedback through the NVDA Controller Client (when present), with the Windows SAPI synthesizer as a fallback. Optional notification sounds and speech interruption.
 - Keyboard-first interface available in English, Русский, Қазақша, Українська.
 - Video: MP4 or MKV; H.264 or H.265; CPU encoders (`libx264`, `libx265`) or hardware encoders (NVIDIA NVENC, Intel Quick Sync, AMD AMF — depending on your hardware); 15/24/25/30/50/60 fps; resolution: original size, 640×480, 854×480, 1280×720, 1920×1080 (default), 2560×1440, 3840×2160, aspect ratio preserved.
 - Audio: AAC 48 kHz, mono or stereo (automatic mono fallback when the active microphone is mono), 96–320 kbps, one mixed track.
+- Microphone and system audio volume controls on the main window (−12…+30 dB; defaults +6 dB microphone and 0 dB system); a warning is shown for boosts of +18 dB and higher because of possible distortion; a soft limiter protects against clipping.
 - Pause and resume implemented with MKV segments that are joined at the end.
 - Portable: settings are stored in `settings.json` next to the executable; if that folder is read-only (for example Program Files after the installer), settings go to `%LOCALAPPDATA%\SlimScreenRecorder\settings.json`. Recordings go to Videos\Slim Screen Recorder by default.
-- **Slim Update Center** («Центр обновлений Slim») — a button in the main window that checks the latest GitHub release, shows its version and notes, and downloads the new installer (or opens the release page when no installer asset is published).
+- **Slim Update Center** («Центр обновлений Slim») — a button in the main window that checks the latest GitHub release, shows its version and notes, downloads the update inside the program and installs it: the installed edition runs the setup silently and restarts, the portable edition replaces its files and restarts. The release page remains available as a separate button.
 
 ## Default hotkeys
 
@@ -132,7 +134,7 @@ folder into `publish\`, then:
 
 ```powershell
 # Portable ZIP
-7z a -tzip SlimScreenRecorder-1.0.1-portable-win-x64.zip publish
+7z a -tzip SlimScreenRecorder-1.1.0-portable-win-x64.zip publish
 
 # Installer (Inno Setup 6)
 ISCC.exe installer\SlimScreenRecorder.iss

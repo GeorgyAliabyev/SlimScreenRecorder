@@ -11,7 +11,7 @@
     <Description>Accessible screen and window recorder for Windows</Description>
     <Company>Clubgeek</Company>
     <Copyright>Copyright (c) 2026 Georgy Alyabyev (Clubgeek)</Copyright>
-    <Version>1.0.1</Version>
+    <Version>1.1.0</Version>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="NAudio" Version="2.2.1" />

@@ -5,7 +5,7 @@
 
 #define MyAppName "Slim Screen Recorder"
 #ifndef MyAppVersion
-#define MyAppVersion "1.0.1"
+#define MyAppVersion "1.1.0"
 #endif
 #define MyAppPublisher "Clubgeek"
 #define MyAppURL "https://github.com/GeorgyAliabyev/SlimScreenRecorder"
@@ -57,4 +57,4 @@ Name: "{group}\{cm:UninstallProgram,Slim Screen Recorder}"; Filename: "{uninstal
 Name: "{autodesktop}\Slim Screen Recorder"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,Slim Screen Recorder}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,Slim Screen Recorder}"; Flags: nowait postinstall

@@ -2,6 +2,29 @@
 
 All notable changes to Slim Screen Recorder are documented in this file.
 
+## 1.1.0
+
+- Single instance: launching the program again brings the existing window to
+  the front (restores it if minimized) instead of opening a second copy with
+  busy-hotkey dialogs.
+- Main window now has microphone and system audio volume controls (from −12 to
+  +30 dB). Defaults: microphone +6 dB, system 0 dB. Selecting +18 dB or higher
+  shows a warning that such boost can distort sound; the choice can be
+  confirmed or reverted.
+- Audio mixing applies the gains with a soft limiter instead of hard clipping.
+- Slim Update Center downloads the update inside the program and installs it:
+  the installed edition runs the setup silently, the portable edition unpacks
+  the ZIP, waits for the program to exit, replaces files and restarts itself.
+  The browser is no longer opened automatically.
+- Settings: About tab has a «Go to our Telegram» button (channel @clubgeekru); new «Contact us» tab with a «Write to us» button that opens a direct chat with the channel. 
+- Refactoring: source split into several files (Program, Config, MainForm,
+  Recorder, UpdateForm, Speech, VideoSizes); audio-device errors localized;
+  closing the window while processing is announced instead of silently ignored;
+  long FFmpeg error messages are truncated in the dialog and written to
+  `%LOCALAPPDATA%\SlimScreenRecorder\errors.log`; recording start waits for the
+  first output data instead of a fixed 1.2 s delay; disk free space (300 MB)
+  is checked before starting.
+
 ## 1.0.1
 
 - Fix: when the program folder is read-only (installed into Program Files),
