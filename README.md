@@ -162,21 +162,19 @@ executable, and uploads them as artifacts.
   audio on Windows; other combinations (hardware encoders, every hotkey path,
   every language) are worth checking on your own hardware and reporting issues.
 
-## Code signing policy
+## Code signing
 
-Free code signing provided by [SignPath.io](https://signpath.io/), certificate
-by [SignPath Foundation](https://signpath.org/).
+Releases are currently not code-signed, so Windows SmartScreen may warn on
+first launch ("More info" → "Run anyway"). Code signing is planned after the
+feature roadmap is complete; the intended route is free signing for open
+source projects via SignPath Foundation. Once it is set up, this section will
+state the signing policy.
 
-- Committers and reviewers: [GeorgyAliabyev](https://github.com/GeorgyAliabyev)
-- Approvers: [GeorgyAliabyev](https://github.com/GeorgyAliabyev)
-- Privacy policy: this program will not transfer any information to other
-  networked systems unless specifically requested by the user or the person
-  installing or operating it. Network access happens only when the user asks
-  for it: the Slim Update Center checks GitHub Releases for a new version, and
-  downloads the release notes for the selected language.
-
-Releases before signing was set up were unsigned; Windows SmartScreen may warn
-about those older files.
+Privacy: this program will not transfer any information to other networked
+systems unless specifically requested by the user or the person installing or
+operating it. Network access happens only when the user asks for it: the Slim
+Update Center checks GitHub Releases for a new version, and downloads the
+release notes for the selected language.
 
 ## License
 
