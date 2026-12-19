@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+.vs/
+publish/
+Portable/
+*.user
+*.suo
+settings.json
+ffmpeg.exe
+ffprobe.exe
+*.log
+*.mkv
+*.mp4

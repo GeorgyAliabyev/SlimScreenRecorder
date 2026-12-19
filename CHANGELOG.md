@@ -1,0 +1,33 @@
+# Changelog
+
+All notable changes to Slim Screen Recorder are documented in this file.
+
+## 1.0.0
+
+- First public release. Application source is licensed under the MIT License
+  (see `LICENSE`); third-party notices are collected in
+  `THIRD_PARTY_NOTICES.md`.
+- Documentation rewritten in English; the UI keeps all four languages
+  (English, Русский, Қазақша, Українська).
+- The About tab now reads the version from the build itself.
+- No functional changes compared with 0.1.5 Alpha: capture, mixing, pause
+  segments and muxing are the same code that was tested on Windows.
+
+## 0.1.5 Alpha
+
+- Direct NVDA speech, optional Windows SAPI fallback, configurable interruption and sounds.
+- Nonmodal status hotkey; unavailable commands announced.
+- Local rotating events log.
+- Capture and mux timing unchanged pending controlled A/V sync test.
+
+## 0.1.4 Alpha
+
+- Recordings named `yyyy-MM-dd_HH-mm-ss` in local time, with a numeric suffix on collision. Temporary segments moved out of the recordings folder; preserve recovery data on failure, remove session on successful save. No automatic deletion of older folders.
+- Video resolution selector, including original size; original-size sessions retain the first segment dimensions after pause. FFprobe required for this resume path.
+- Audio channel selector: mono or stereo with automatic mono fallback if the active microphone's Windows WASAPI mix format exposes one channel. Requested preference retained; effective channels fixed per session. Driver-reported stereo is not proof of two independent physical microphone channels.
+- More readable video format/encoder labels, audio quality and frame rate labels, localized missing-FFmpeg message and source-toggle labels. Settings disabled during recording, focus on window list, contextual pause/resume button, status notifications and settings validation.
+- No scripts or binaries included in source release.
+
+## 0.1.3 Alpha
+
+- First user-reported successful desktop recording and normal audio; other recording modes were not fully tested.
