@@ -162,6 +162,22 @@ executable, and uploads them as artifacts.
   audio on Windows; other combinations (hardware encoders, every hotkey path,
   every language) are worth checking on your own hardware and reporting issues.
 
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://signpath.io/), certificate
+by [SignPath Foundation](https://signpath.org/).
+
+- Committers and reviewers: [GeorgyAliabyev](https://github.com/GeorgyAliabyev)
+- Approvers: [GeorgyAliabyev](https://github.com/GeorgyAliabyev)
+- Privacy policy: this program will not transfer any information to other
+  networked systems unless specifically requested by the user or the person
+  installing or operating it. Network access happens only when the user asks
+  for it: the Slim Update Center checks GitHub Releases for a new version, and
+  downloads the release notes for the selected language.
+
+Releases before signing was set up were unsigned; Windows SmartScreen may warn
+about those older files.
+
 ## License
 
 Slim Screen Recorder is licensed under the MIT License — see [LICENSE](LICENSE).
