@@ -11,6 +11,7 @@ class Config {
  public int Language {get;set;}=1;
  public int Audio {get;set;}=0;
  public int Mode {get;set;}=0;
+ public string Monitor {get;set;}="";
  public string Mic {get;set;}="";
  public string Output {get;set;}=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyVideos),"Slim Screen Recorder");
  public int Fps {get;set;}=30;
@@ -35,3 +36,4 @@ static class Loc {
  public static string L(Config c,string en,string ru,string kk,string uk)=>new[]{en,ru,kk,uk}[Math.Clamp(c.Language,0,3)];
 }
 record GainItem(int Db){public override string ToString()=>Db>0?"+"+Db+" dB":Db+" dB";}
+record MonitorItem(string Device,string Label){public override string ToString()=>Label;}
