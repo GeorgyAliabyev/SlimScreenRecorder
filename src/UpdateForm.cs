@@ -36,7 +36,7 @@ class UpdateForm:Form {
    if(latest.Length>0&&CompareVersions(latest,cur)>0){bool installed=IsInstalled;if(installed&&setup.Length>0){assetUrl=setup;assetName=Path.GetFileName(new Uri(setup).AbsolutePath);}else if(!installed&&portableUrl.Length>0){assetUrl=portableUrl;assetName=portable;}else if(setup.Length>0){assetUrl=setup;assetName=Path.GetFileName(new Uri(setup).AbsolutePath);}else if(portableUrl.Length>0){assetUrl=portableUrl;assetName=portable;}
     if(assetUrl.Length>0){action.Text=installed?L("Download and install","Скачать и установить","Жүктеп алып орнату","Завантажити й установити"):L("Download and update","Скачать и обновить","Жүктеп алып жаңарту","Завантажити й оновити");action.AccessibleName=action.Text;action.Enabled=true;}
     SetStatus(L("New version available: ","Доступна новая версия: ","Жаңа нұсқа қолжетімді: ","Доступна нова версія: ")+latest);details.Text=((name.Length>0?name+"\r\n":"")+latest+"\r\n\r\n"+body).Trim();}
-   else{SetStatus(L("You have the latest version.","Установлена последняя версия.","Ең соңғы нұсқа орнатылған.","Встановлено останню версію."));details.Text=L("No newer release was found on GitHub.","Более новый релиз на GitHub не найден.","GitHub сайтында жаңарақ шығарылым табылмады.","Новішого релізу на GitHub не знайдено.");}
+   else{SetStatus(L("You have the latest version.","Установлена последняя версия.","Ең соңғы нұсқа орнатылған.","Встановлено останню версію."));details.Text=L("No update needed.","Обновление не требуется.","Жаңарту қажет емес.","Оновлення не потрібне.");}
   }catch(Exception e){SetStatus(L("Could not check for updates: ","Не удалось проверить обновления: ","Жаңартуларды тексеру мүмкін болмады: ","Не вдалося перевірити оновлення: ")+e.Message);}
   finally{check.Enabled=true;}
  }
