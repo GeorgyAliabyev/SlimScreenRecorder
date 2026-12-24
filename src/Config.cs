@@ -26,6 +26,7 @@ class Config {
  public bool PauseOnClose {get;set;}=true;
  public bool Countdown {get;set;}=true;
  public bool AutoPauseOnLock {get;set;}=true;
+ public int ShotKey {get;set;}=123;
  public int[] Keys {get;set;}=[116,117,118,119,120,121];
  public bool Hotkeys {get;set;}=true;
  public bool Speak {get;set;}=true;
