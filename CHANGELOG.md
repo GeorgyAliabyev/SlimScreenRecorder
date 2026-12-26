@@ -2,6 +2,47 @@
 
 All notable changes to Slim Screen Recorder are documented in this file.
 
+## 1.2.0
+
+- Recording starts with a 3–2–1 countdown (on by default; can be turned off
+  in Settings → General). The countdown is spoken with short words ("Three",
+  "Two", "One") and shown in the status line; Stop, the stop hotkey, closing
+  the window or locking the screen cancel it.
+- Monitor selection: in entire-screen mode you can record all monitors or one
+  specific monitor (list under Recording mode). The choice is saved; if the
+  monitor is disconnected, recording falls back to all monitors.
+- Auto-pause on screen lock (Win+L, on by default; Settings → General): when
+  the screen is locked, an active recording is paused; after unlocking, a
+  reminder says the recording is paused and how to continue. Manual pause or
+  stop clears it.
+- Screenshot hotkey `Ctrl+Alt+F12` (F1–F12 can be assigned or disabled in
+  Settings → Hotkeys). It saves a PNG to the `Screenshots` folder in the
+  output folder (`shot_yyyy-MM-dd_HH-mm-ss.png`); while recording a window
+  it captures that window, otherwise the selected monitor or the whole
+  desktop. The saved file name is announced.
+- «Open last recording» button in the main window opens the newest `.mp4` or
+  `.mkv` recording from the output folder; it is disabled while recording or
+  processing and reports when there are no recordings yet.
+- Spoken feedback now also works with JAWS: when NVDA is running it speaks
+  through NVDA Controller Client, when JAWS is running through the JAWS API
+  (FreedomSci.JawsApi, no extra files needed), otherwise through Windows SAPI
+  if enabled.
+- Slim Update Center: when no newer release is found it says and shows
+  «No update needed.» instead of the old message.
+- Volume gain warning now appears only when the gain is raised into +18 dB or
+  higher and only once per selection; lowering the gain and intermediate
+  arrow-key steps in an open list do not show it.
+- Start/stop audio cues are spoken immediately after FFmpeg starts or the
+  command is given; the recorded audio is muted while the cue plays so the
+  cue does not get into the recording. The audio buffer accumulated before
+  FFmpeg connects is cleared, so sound no longer runs ahead of video at start.
+- Audio device initialization, FFmpeg launch and pipe setup run off the UI
+  thread, so the window no longer freezes when recording starts.
+- Small fixes: the Update Center dialog blocks hotkeys while open; the
+  screenshot hotkey uses the monitor currently selected in the main window;
+  «Open last recording» ignores hidden files; completed the Kazakh and
+  Ukrainian wording of the microphone check error.
+
 ## 1.1.0
 
 - Single instance: launching the program again brings the existing window to

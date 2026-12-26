@@ -32,15 +32,19 @@ launch.
 
 ## Features
 
-- Record the entire screen or a single window.
+- Record the entire screen (all monitors or one selected monitor) or a single window.
+- Optional 3–2–1 countdown before recording (on by default): spoken and shown in the status line; Stop, the stop hotkey, closing the window or locking the screen cancel it.
+- Auto-pause when the screen is locked with Win+L (on by default): the active recording pauses, and after unlocking a reminder tells how to resume.
+- Screenshot hotkey (`Ctrl+Alt+F12` by default): saves a PNG to the `Screenshots` folder in the output folder; during window recording it captures the recorded window, otherwise the selected monitor or the whole desktop.
+- «Open last recording» button opens the newest `.mp4` or `.mkv` recording from the output folder.
 - Only one copy runs at a time: launching the shortcut again brings the existing window to the front.
 - Audio: system + microphone, system only, microphone only, or no audio.
-- Global hotkeys `Ctrl+Alt+F5`–`Ctrl+Alt+F10`; F-keys are assignable or can be disabled.
-- Spoken feedback through the NVDA Controller Client (when present), with the Windows SAPI synthesizer as a fallback. Optional notification sounds and speech interruption.
+- Global hotkeys `Ctrl+Alt+F5`–`Ctrl+Alt+F12`; F-keys are assignable or can be disabled.
+- Spoken feedback through the NVDA Controller Client (when NVDA is running), the JAWS API (`FreedomSci.JawsApi`, when JAWS is running), with the Windows SAPI synthesizer as a fallback. Optional notification sounds and speech interruption.
 - Keyboard-first interface available in English, Русский, Қазақша, Українська.
 - Video: MP4 or MKV; H.264 or H.265; CPU encoders (`libx264`, `libx265`) or hardware encoders (NVIDIA NVENC, Intel Quick Sync, AMD AMF — depending on your hardware); 15/24/25/30/50/60 fps; resolution: original size, 640×480, 854×480, 1280×720, 1920×1080 (default), 2560×1440, 3840×2160, aspect ratio preserved.
 - Audio: AAC 48 kHz, mono or stereo (automatic mono fallback when the active microphone is mono), 96–320 kbps, one mixed track.
-- Microphone and system audio volume controls on the main window (−12…+30 dB; defaults +6 dB microphone and 0 dB system); a warning is shown for boosts of +18 dB and higher because of possible distortion; a soft limiter protects against clipping.
+- Microphone and system audio volume controls on the main window (−12…+30 dB; defaults +6 dB microphone and 0 dB system); raising the gain into +18 dB or higher shows a warning once per selection because of possible distortion; a soft limiter protects against clipping.
 - Pause and resume implemented with MKV segments that are joined at the end.
 - Portable: settings are stored in `settings.json` next to the executable; if that folder is read-only (for example Program Files after the installer), settings go to `%LOCALAPPDATA%\SlimScreenRecorder\settings.json`. Recordings go to Videos\Slim Screen Recorder by default.
 - **Slim Update Center** («Центр обновлений Slim») — a button in the main window that checks the latest GitHub release, shows its version and notes, downloads the update inside the program and installs it: the installed edition runs the setup silently and restarts, the portable edition replaces its files and restarts. The release page remains available as a separate button.
@@ -55,11 +59,16 @@ launch.
 | `Ctrl+Alt+F8` | Toggle microphone |
 | `Ctrl+Alt+F9` | Toggle system audio |
 | `Ctrl+Alt+F10` | Announce status |
+| `Ctrl+Alt+F12` | Screenshot (save PNG) |
 
 In this version `Ctrl+Alt` is fixed; `F1`–`F12` can be assigned in Settings,
-and each action can be disabled. Busy or unavailable hotkeys are reported.
-Status is read as speech and shown in the status line; the main window label
-also exposes an accessible-name change event.
+and each action can be disabled. Duplicate keys are rejected, and busy or
+unavailable hotkeys are reported. The screenshot hotkey saves a PNG to
+`<output folder>\Screenshots\shot_yyyy-MM-dd_HH-mm-ss.png` (local time; a
+`_01`, `_02`, … suffix is added if the same second occurs twice) and is
+unavailable while a dialog is open or the program is busy. Status is read as
+speech and shown in the status line; the main window label also exposes an
+accessible-name change event.
 
 ## Requirements
 
@@ -75,9 +84,13 @@ also exposes an accessible-name change event.
    screen size.
 3. **NVDA Controller Client (optional)** — `nvdaControllerClient.dll` from the
    NVDA release package (NVDA 2024.1 or newer, x64) next to the executable.
-   Without it, spoken feedback uses the installed Windows SAPI voices; you can
-   also turn speech off in Settings.
-4. **.NET 10** — not needed with a self-contained build; required for
+   When NVDA is not running, spoken feedback goes through the JAWS API if
+   JAWS is running, otherwise through the installed Windows SAPI voices if the
+   fallback is enabled; you can also turn speech off in Settings.
+4. **JAWS (optional)** — if JAWS is running, speech goes through the JAWS API
+   (`FreedomSci.JawsApi`), which is installed with JAWS; no extra files are
+   needed.
+5. **.NET 10** — not needed with a self-contained build; required for
    framework-dependent builds.
 
 ## Run
@@ -92,22 +105,32 @@ ffprobe.exe                   # required for original-size resume
 nvdaControllerClient.dll      # optional, NVDA speech
 ```
 
-Start `SlimScreenRecorder.exe`. Choose the microphone, what to record (system
-and microphone / system only / microphone only / no audio) and the recording
-mode (entire screen / window), then press **Start recording** or
-`Ctrl+Alt+F5`.
+Start `SlimScreenRecorder.exe`. Choose the monitor (All monitors or a
+specific display — entire-screen mode only), the microphone, what to record
+(system and microphone / system only / microphone only / no audio) and the
+recording mode (entire screen / window), then press **Start recording** or
+`Ctrl+Alt+F5`. With the countdown on, recording starts after the 3–2–1
+countdown; Stop, `Ctrl+Alt+F6`, closing the window or locking the screen
+cancel it.
 
 Settings tabs cover: general (language, output folder, what to do when the
-recorded window closes — pause or stop), video (frame rate, resolution,
-encoder, quality, MP4/MKV), audio (bitrate, channels), hotkeys, notifications
-(speech on/off, interrupt current speech, notification sounds, SAPI fallback),
-and About (version, license notices).
+recorded window closes — pause or stop, 3–2–1 countdown, auto-pause when the
+screen is locked), video (frame rate, resolution, encoder, quality, MP4/MKV),
+audio (bitrate, channels), hotkeys (including the screenshot hotkey),
+notifications (speech on/off, interrupt current speech, notification sounds,
+SAPI fallback when no screen reader is running), Contact us, and About
+(version, license notices).
 
 ## Files
 
 - File name: `yyyy-MM-dd_HH-mm-ss` in local time, with a numeric suffix on
   collision (`_01`, `_02`, …).
 - After a successful save only the video file remains in the output folder.
+- Screenshots are saved to a `Screenshots` subfolder of the output folder as
+  `shot_yyyy-MM-dd_HH-mm-ss.png` (local time; `_01`, `_02`, … on collision).
+- «Open last recording» opens the newest `.mp4` or `.mkv` file directly in
+  the output folder; hidden files and subfolders (including `Screenshots`)
+  are ignored.
 - Temporary segments live in `%TEMP%\SlimScreenRecorder\<session-id>` and are
   removed after a successful save. If saving fails, the segments are kept and
   the path is announced and shown in the error dialog.
@@ -154,6 +177,16 @@ executable, and uploads them as artifacts.
 - Window capture uses gdigrab: a window covered by another window or minimized
   may not be captured as expected. If a recorded window is closed, the program
   pauses or stops depending on the Settings choice.
+- Monitor selection is available only for entire-screen recording; in window
+  mode the monitor list is disabled.
+- The screenshot hotkey does not work while a dialog is open (Settings, window
+  picker, Slim Update Center) or while the program is busy. If the recorded
+  window is minimized at that moment, the screenshot captures the desktop
+  instead of the window.
+- Auto-pause on lock pauses the recording and does not resume it
+  automatically: after unlocking, press Continue recording (or the pause
+  hotkey). A manual pause or stop clears the reminder, and locking the screen
+  during the countdown cancels the countdown.
 - No separate audio tracks: microphone and system sound are mixed into one
   track.
 - The executable is not code-signed, so Windows SmartScreen may warn on first
