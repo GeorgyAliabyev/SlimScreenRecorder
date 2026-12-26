@@ -37,7 +37,7 @@ launch.
 - Auto-pause when the screen is locked with Win+L (on by default): the active recording pauses, and after unlocking a reminder tells how to resume.
 - Screenshot hotkey (`Ctrl+Alt+F12` by default): saves a PNG to the `Screenshots` folder in the output folder; during window recording it captures the recorded window, otherwise the selected monitor or the whole desktop.
 - «Open last recording» button opens the newest `.mp4` or `.mkv` recording from the output folder.
-- «Hide to tray» button hides the window and its taskbar button; the recording, hotkeys and status keep working. The program icon stays in the notification area: double-click it or choose «Show window» in its menu to bring the window back, and «Exit» closes the program.
+- «Hide to tray» button hides the window and its taskbar button; the recording, hotkeys and status keep working. Closing the program window (Alt+F4 or the close button) does the same by default — it hides the window to the tray and announces it; this can be turned off in Settings → General («Hide to tray when closing the program window»), after which closing exits as usual. The program icon stays in the notification area: double-click it or choose «Show window» in its menu to bring the window back, and «Exit» closes the program (stopping an active recording).
 - Only one copy runs at a time: launching the shortcut again brings the existing window to the front.
 - Audio: system + microphone, system only, microphone only, or no audio.
 - Global hotkeys `Ctrl+Alt+F5`–`Ctrl+Alt+F12`; F-keys are assignable or can be disabled.
@@ -120,7 +120,7 @@ menu; double-clicking the icon also restores the window.
 
 Settings tabs cover: general (language, output folder, what to do when the
 recorded window closes — pause or stop, 3–2–1 countdown, auto-pause when the
-screen is locked), video (frame rate, resolution, encoder, quality, MP4/MKV),
+screen is locked, hide to tray when closing the program window), video (frame rate, resolution, encoder, quality, MP4/MKV),
 audio (bitrate, channels), hotkeys (including the screenshot hotkey),
 notifications (speech on/off, interrupt current speech, notification sounds,
 SAPI fallback when no screen reader is running), Contact us, and About

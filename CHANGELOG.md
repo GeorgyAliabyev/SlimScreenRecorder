@@ -5,7 +5,10 @@ All notable changes to Slim Screen Recorder are documented in this file.
 ## 1.2.0
 
 - Hide to tray: the new «Hide to tray» button hides the main window and its
-  taskbar button while recording, hotkeys and status keep working. The tray
+  taskbar button while recording, hotkeys and status keep working. Closing the
+  window (Alt+F4 or the close button) now also hides it to the tray and
+  announces it; this can be turned off in Settings → General («Hide to tray
+  when closing the program window»), then closing exits as before. The tray
   icon stays in the notification area: double-click it or pick «Show window»
   to restore the window, «Exit» closes the program. The announcement tells
   about Win+B.
