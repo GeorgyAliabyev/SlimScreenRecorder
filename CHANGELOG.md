@@ -4,6 +4,11 @@ All notable changes to Slim Screen Recorder are documented in this file.
 
 ## 1.2.0
 
+- Hide to tray: the new «Hide to tray» button hides the main window and its
+  taskbar button while recording, hotkeys and status keep working. The tray
+  icon stays in the notification area: double-click it or pick «Show window»
+  to restore the window, «Exit» closes the program. The announcement tells
+  about Win+B.
 - Recording starts with a 3–2–1 countdown (on by default; can be turned off
   in Settings → General). The countdown is spoken with short words ("Three",
   "Two", "One") and shown in the status line; Stop, the stop hotkey, closing

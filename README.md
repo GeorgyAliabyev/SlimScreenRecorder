@@ -37,6 +37,7 @@ launch.
 - Auto-pause when the screen is locked with Win+L (on by default): the active recording pauses, and after unlocking a reminder tells how to resume.
 - Screenshot hotkey (`Ctrl+Alt+F12` by default): saves a PNG to the `Screenshots` folder in the output folder; during window recording it captures the recorded window, otherwise the selected monitor or the whole desktop.
 - «Open last recording» button opens the newest `.mp4` or `.mkv` recording from the output folder.
+- «Hide to tray» button hides the window and its taskbar button; the recording, hotkeys and status keep working. The program icon stays in the notification area: double-click it or choose «Show window» in its menu to bring the window back, and «Exit» closes the program.
 - Only one copy runs at a time: launching the shortcut again brings the existing window to the front.
 - Audio: system + microphone, system only, microphone only, or no audio.
 - Global hotkeys `Ctrl+Alt+F5`–`Ctrl+Alt+F12`; F-keys are assignable or can be disabled.
@@ -112,6 +113,10 @@ recording mode (entire screen / window), then press **Start recording** or
 `Ctrl+Alt+F5`. With the countdown on, recording starts after the 3–2–1
 countdown; Stop, `Ctrl+Alt+F6`, closing the window or locking the screen
 cancel it.
+
+**Hide to tray** hides the main window (useful when recording several windows);
+the tray icon is found with `Win+B` and has «Show window» and «Exit» in its
+menu; double-clicking the icon also restores the window.
 
 Settings tabs cover: general (language, output folder, what to do when the
 recorded window closes — pause or stop, 3–2–1 countdown, auto-pause when the
@@ -189,6 +194,9 @@ executable, and uploads them as artifacts.
   during the countdown cancels the countdown.
 - No separate audio tracks: microphone and system sound are mixed into one
   track.
+- The tray icon may be tucked into the notification-area overflow on Windows
+  11; `Win+B` puts focus on the notification area to reach it from the
+  keyboard.
 - The executable is not code-signed, so Windows SmartScreen may warn on first
   launch.
 - The source in this release has been tried in real screen recording with
