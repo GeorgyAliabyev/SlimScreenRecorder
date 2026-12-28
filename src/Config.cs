@@ -36,7 +36,21 @@ class Config {
  public bool SapiFallback {get;set;}=true;
 }
 static class Loc {
- public static string L(Config c,string en,string ru,string kk,string uk)=>new[]{en,ru,kk,uk}[Math.Clamp(c.Language,0,3)];
+ static readonly string[] Langs=["en","ru","kk","uk"];
+ static Dictionary<string,Dictionary<string,string>>? tables;
+ public static string T(int language,string key){
+  var lang=Langs[Math.Clamp(language,0,Langs.Length-1)];
+  if(lang=="en")return key;
+  var t=Load();
+  if(t.TryGetValue(lang,out var m)&&m.TryGetValue(key,out var v)&&!string.IsNullOrEmpty(v))return v;
+  return key;
+ }
+ static Dictionary<string,Dictionary<string,string>> Load(){
+  if(tables!=null)return tables;
+  try{using var s=typeof(Loc).Assembly.GetManifestResourceStream("SlimScreenRecorder.strings.json");if(s!=null)tables=JsonSerializer.Deserialize<Dictionary<string,Dictionary<string,string>>>(s);}catch{}
+  if(tables==null)tables=new Dictionary<string,Dictionary<string,string>>();
+  return tables;
+ }
 }
 record GainItem(int Db){public override string ToString()=>Db>0?"+"+Db+" dB":Db+" dB";}
 record MonitorItem(string Device,string Label){public override string ToString()=>Label;}

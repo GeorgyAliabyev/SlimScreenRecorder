@@ -16,4 +16,7 @@
   <ItemGroup>
     <PackageReference Include="NAudio" Version="2.2.1" />
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="strings.json" LogicalName="SlimScreenRecorder.strings.json" />
+  </ItemGroup>
 </Project>

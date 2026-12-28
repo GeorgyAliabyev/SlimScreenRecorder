@@ -217,6 +217,18 @@ operating it. Network access happens only when the user asks for it: the Slim
 Update Center checks GitHub Releases for a new version, and downloads the
 release notes for the selected language.
 
+## Translations
+
+All interface strings live in [src/strings.json](src/strings.json) and are
+compiled into the program as an embedded resource — there are no external
+language files to edit after installation. The English text is the key; the
+`ru`, `kk` and `uk` sections hold the translations.
+
+To add or fix a language, copy the keys into a section with your language
+code (for example `hy`), keeping placeholders such as `{0}` and any leading
+or trailing spaces exactly as in the keys. A missing or empty entry falls
+back to English. Send the file as a pull request or attach it to an issue.
+
 ## License
 
 Slim Screen Recorder is licensed under the MIT License — see [LICENSE](LICENSE).
