@@ -25,7 +25,7 @@ class UpdateForm:Form {
   details.AccessibleName=L("Release information");p.Controls.Add(details);
   action.Text=L("Download and update");action.AutoSize=true;action.Enabled=false;action.AccessibleName=action.Text;action.Click+=async (_,_)=>await DownloadAndInstall();p.Controls.Add(action);
   open.Text=L("Open release page");open.AutoSize=true;open.AccessibleName=open.Text;open.Click+=(_,_)=>{if(pageUrl.Length==0)return;try{Process.Start(new ProcessStartInfo(pageUrl){UseShellExecute=true});}catch(Exception e){MessageBox.Show(this,e.Message,Text,MessageBoxButtons.OK,MessageBoxIcon.Error);}};p.Controls.Add(open);
-  var close=new Button{Text=L("Close"),AutoSize=true};close.Click+=(_,_)=>Close();p.Controls.Add(close);CancelButton=close;AcceptButton=check;
+  var close=new Button{Text=L("Close"),AutoSize=true};close.Click+=(_,_)=>Close();p.Controls.Add(close);CancelButton=close;AcceptButton=check;int ti=0;foreach(Control x in p.Controls)x.TabIndex=ti++;
   FormClosing+=(_,e)=>{if(busy&&!allowClose)e.Cancel=true;};
  }
  void SetStatus(string s){status.Text=s;SpeechFeedback.Say(s,c);}

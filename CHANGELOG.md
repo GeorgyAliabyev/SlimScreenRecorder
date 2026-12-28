@@ -2,6 +2,10 @@
 
 All notable changes to Slim Screen Recorder are documented in this file.
 
+## 1.2.1
+
+- Keyboard navigation fix: Tab and Shift+Tab now walk the main window controls in the order they appear on screen, and the controls of the Settings, Choose window and Slim Update Center dialogs in the same way. While an action is being processed (starting, pausing or stopping a recording), focus no longer jumps away and Tab no longer loops between «Open recordings folder» and «Hide to tray».
+
 ## 1.2.0
 
 - Hide to tray: the new «Hide to tray» button hides the main window and its
