@@ -63,7 +63,7 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           function Get-FileRetry($uri, $out) { for ($i = 1; $i -le 6; $i++) { try { Invoke-WebRequest -Uri $uri -OutFile $out -TimeoutSec 180; return } catch { if ($i -eq 6) { throw }; Write-Host "Download failed (attempt $i): $($_.Exception.Message); retrying..."; Start-Sleep -Seconds (15 * $i) } } }
-          Get-FileRetry 'https://download.nvaccess.org/releases/stable/nvda_2026.3.2_controllerClient.zip' 'nvda-client.zip'
+          Get-FileRetry 'https://download.nvaccess.org/releases/2026.3.2/nvda_2026.3.2_controllerClient.zip' 'nvda-client.zip'
           $hash = (Get-FileHash nvda-client.zip -Algorithm SHA256).Hash.ToLower()
           if ($hash -ne '6ce5e351429a0c992ccfaf3526fee32f2ef13dfa53c5a7189fda11c1f82c957b') { throw "NVDA client archive SHA-256 mismatch: $hash" }
           Expand-Archive nvda-client.zip -DestinationPath nvda-pkg
