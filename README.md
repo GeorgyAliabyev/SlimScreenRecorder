@@ -7,7 +7,7 @@ No accounts, no telemetry, no editor, no streaming suite — just pressing a
 hotkey and getting a video file. The program never connects to the network on
 its own; only the update check you start explicitly in Slim Update Center does.
 
-- **Version:** 1.1.0
+- **Version:** 1.2.0
 - **Platform:** Windows 10/11 x64
 - **Stack:** C# / .NET 10, Windows Forms, NAudio 2.2.1, FFmpeg as a separate process
 - **License:** MIT (see [LICENSE](LICENSE))
@@ -17,11 +17,11 @@ its own; only the update check you start explicitly in Slim Update Center does.
 Ready-to-run builds are attached to the
 [latest release](https://github.com/GeorgyAliabyev/SlimScreenRecorder/releases/latest):
 
-- **`SlimScreenRecorder-1.1.0-portable-win-x64.zip`** — portable package with
+- **`SlimScreenRecorder-1.2.0-portable-win-x64.zip`** — portable package with
   everything included: self-contained .NET runtime, `ffmpeg.exe`, `ffprobe.exe`,
   `nvdaControllerClient.dll`, licenses and docs. Extract it anywhere and run
   `SlimScreenRecorder.exe`.
-- **`SlimScreenRecorder-1.1.0-setup.exe`** — installer for the same package
+- **`SlimScreenRecorder-1.2.0-setup.exe`** — installer for the same package
   (Start menu shortcut, optional desktop shortcut, uninstaller).
 - **`ffmpeg-9.1.tar.xz`** — corresponding source code of the bundled FFmpeg
   build (required by the GPL, see
@@ -162,7 +162,7 @@ folder into `publish\`, then:
 
 ```powershell
 # Portable ZIP
-7z a -tzip SlimScreenRecorder-1.1.0-portable-win-x64.zip publish
+7z a -tzip SlimScreenRecorder-1.2.0-portable-win-x64.zip publish
 
 # Installer (Inno Setup 6)
 ISCC.exe installer\SlimScreenRecorder.iss
