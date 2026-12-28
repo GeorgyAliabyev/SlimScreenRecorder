@@ -5,7 +5,7 @@
 
 #define MyAppName "Slim Screen Recorder"
 #ifndef MyAppVersion
-#define MyAppVersion "1.2.0"
+#define MyAppVersion "1.2.1"
 #endif
 #define MyAppPublisher "Clubgeek"
 #define MyAppURL "https://github.com/GeorgyAliabyev/SlimScreenRecorder"
